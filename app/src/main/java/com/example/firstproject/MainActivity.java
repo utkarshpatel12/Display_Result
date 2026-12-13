@@ -14,31 +14,24 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         WindowCompat.enableEdgeToEdge(getWindow());
-        setContentView(R.layout.prac);
+        setContentView(R.layout.disp_val);
 
         EditText S1;
-        EditText S2;
-        Button login;
-        TextView res1;
+        Button submit;
+        TextView result;
 
 
-        S1 = findViewById(R.id.s1);
-        S2 = findViewById(R.id.s2);
-        res1 = findViewById(R.id.res1);
-        login = findViewById(R.id.login);
 
 
-        login.setOnClickListener(v -> {
+        S1 = findViewById(R.id.input);
+
+        result = findViewById(R.id.res);
+        submit = findViewById(R.id.submitbtn);
+
+
+        submit.setOnClickListener(v -> {
             String str1 = S1.getText().toString().toLowerCase();
-            String str2 = S2.getText().toString().toLowerCase();
-
-
-            if(str1.equals(str2)){
-                res1.setText("SAME");
-            }
-            else{
-                res1.setText("Not Same");
-            }
+            result.setText(str1);
 
         });
 
